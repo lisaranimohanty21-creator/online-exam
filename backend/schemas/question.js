@@ -18,12 +18,21 @@ var questionSchema = new mongoose.Schema({
     required : true
   },
   answer : {
-    type : String,
+    type : String, // or comma-separated / JSON for MSQ/FIB
     required : true
   },
   marks : {
     type : Number,
     required : true
+  },
+  negativeMarks : {
+    type : Number,
+    default : 0
+  },
+  type : {
+    type : String,
+    enum : ['MCQ', 'MSQ', 'TF', 'FIB', 'SA'],
+    default : 'MCQ'
   },
   status : {
     type : Boolean,

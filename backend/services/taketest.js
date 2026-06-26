@@ -51,31 +51,46 @@ var getIndex = (questionDetail,questionids) => {
 
 var calculateMarks = async(questionids, answers, ansid) => {
   var marks = 0;
-  var questionDetails = await questionModel.find({_id:{$in:questionids}})
-  .catch(err => {
-    console.log(err);
-  })
-  if(questionDetails.length !== questionids.length) {
-    console.log("not all questions found");
-    return;
-  }
-  for(var i in questionDetails) {
-    var index = getIndex(questionDetails[i],questionids);
-    if(index!=-1 && answers[index]!=null) {
-      if(questionDetails[i].answer.toString() === answers[index].toString()) {
-        marks += questionDetails[i].marks;
+  try {
+    const answersheet = await answersheetModel.findById(ansid);
+    if (!answersheet) return;
+    const test = await testModel.findById(answersheet.test);
+    const negativeMarkingEnabled = test ? test.negativeMarking : false;
+
+    var questionDetails = await questionModel.find({_id:{$in:questionids}});
+    
+    for(var i in questionDetails) {
+      var index = getIndex(questionDetails[i],questionids);
+      if(index!=-1 && answers[index]!=null && answers[index] !== '') {
+        const studentAns = answers[index].toString().trim().toLowerCase();
+        const correctAns = questionDetails[i].answer.toString().trim().toLowerCase();
+        
+        let isCorrect = false;
+        if (questionDetails[i].type === 'MSQ') {
+          const studentList = studentAns.split(',').map(x => x.trim()).sort().join(',');
+          const correctList = correctAns.split(',').map(x => x.trim()).sort().join(',');
+          isCorrect = (studentList === correctList);
+        } else {
+          isCorrect = (studentAns === correctAns);
+        }
+
+        if(isCorrect) {
+          marks += questionDetails[i].marks;
+        } else {
+          if (negativeMarkingEnabled && questionDetails[i].negativeMarks) {
+            marks -= questionDetails[i].negativeMarks;
+          }
+        }
       }
     }
-  }
 
-  answersheetModel.findOneAndUpdate({_id:ansid, completed:true},{score:marks})
-  .then(result=>{
-    console.log("score is added in answersheet "+ansid);
-  })
-  .catch(err=> {
-    console.log(err);
-  })
-  
+    if (marks < 0) marks = 0;
+
+    await answersheetModel.findOneAndUpdate({_id:ansid, completed:true},{score:marks});
+    console.log("score is added in answersheet " + ansid + ": " + marks);
+  } catch(err) {
+    console.log("Error in calculateMarks:", err);
+  }
 }
 
 var startTestForStudent = async(req,res,next)=> {

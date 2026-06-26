@@ -16,10 +16,12 @@ let options = {
 };
 
 if(process.env.NODE_ENV==="docker") {
-  options.authSource = config.get('mongodb.authDB')
+  options.authSource = process.env.MONGODB_AUTH_DB || config.get('mongodb.authDB')
 }
 
-mongoose.connect(config.get('mongodb.connectionString'),options).then(()=>{
+const mongoConnectionString = process.env.MONGODB_CONNECTION_STRING || config.get('mongodb.connectionString');
+
+mongoose.connect(mongoConnectionString,options).then(()=>{
     console.log("connected to mongoDB");
     adminService.addAdminIfNotFound();
     

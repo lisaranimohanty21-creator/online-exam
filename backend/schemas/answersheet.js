@@ -26,6 +26,20 @@ var answersheetSchema = new mongoose.Schema({
     type : Boolean,
     required : true,
     default : false
+  },
+  warningsCount : {
+    type : Number,
+    default : 0
+  },
+  tabSwitches : [{
+    type : Date
+  }],
+  examProgress : {
+    type : mongoose.Schema.Types.Mixed,
+    default : {}
+  },
+  ipAddress : {
+    type : String
   }
 },{
   timestamps : true

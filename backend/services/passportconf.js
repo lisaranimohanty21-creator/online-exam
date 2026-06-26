@@ -67,7 +67,7 @@ passport.use('login',localStrategy);
 
 var jwt_options = {
   jwtFromRequest : ExtractJwt.fromAuthHeaderAsBearerToken(),
-  secretOrKey : config.jwt.secret
+  secretOrKey : process.env.JWT_SECRET || config.get('jwt.secret')
 }
 
 function jwtStrategyVerify(jwt_payload, done) {

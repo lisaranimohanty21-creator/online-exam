@@ -17,6 +17,10 @@ var testSchema = new mongoose.Schema({
     type : Number,
     required : true
   },
+  passingPercentage : {
+    type : Number,
+    default : 40
+  },
   queTypes : [{
     type : Number
   }],
@@ -28,7 +32,7 @@ var testSchema = new mongoose.Schema({
     required : true
   },
   duration : {
-    type : Number,
+    type : Number, // in seconds or minutes (existing is duration in seconds, but we can treat as seconds or minutes)
     required : true
   },
   regStartTime : {
@@ -47,6 +51,18 @@ var testSchema = new mongoose.Schema({
     type : String,
     enum : ['CREATED','REGISTRATION_STARTED','REGISTRATION_COMPLETE','TEST_STARTED','TEST_COMPLETE','RESULT_DECLARED','CANCELLED'],
     default : 'CREATED'
+  },
+  randomizeQuestions : {
+    type : Boolean,
+    default : false
+  },
+  negativeMarking : {
+    type : Boolean,
+    default : false
+  },
+  sectionWiseTiming : {
+    type : Boolean,
+    default : false
   },
   createdBy : {
     type : mongoose.Schema.Types.ObjectId,

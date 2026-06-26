@@ -360,7 +360,8 @@ var addAdminIfNotFound = () => {
       hashPassword("systemadmin").then((hash)=>{
         var tempAdmin = new adminModel({
           username : "sysadmin",
-          password : hash
+          password : hash,
+          role : "SUPER_ADMIN"
         })
         tempAdmin.save().then(()=>{
           console.log("Admin added successfully !!");

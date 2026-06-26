@@ -8,6 +8,11 @@ var adminSchema = new mongoose.Schema({
   password : {
     type : String,
     required : true
+  },
+  role : {
+    type : String,
+    enum : ['SUPER_ADMIN', 'ADMIN'],
+    default : 'ADMIN'
   }
 },{
   timestamps:true

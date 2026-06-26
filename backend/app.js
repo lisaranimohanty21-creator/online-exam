@@ -34,6 +34,7 @@ var login = require("./routes/login");
 var adminLogin = require('./routes/adminLogin');
 var admin = require('./routes/admin');
 var user = require('./routes/user');
+var extendedRoutes = require('./routes/extended');
 
 
 //configs
@@ -53,6 +54,7 @@ app.use('/api/v1/login',login);
 app.use('/api/v1/adminlogin',adminLogin);
 app.use('/api/v1/admin',passport.authenticate('admin-token', {session:false}),admin);
 app.use('/api/v1/user',passport.authenticate('user-token', {session:false}),user);
+app.use('/api/v1/extended', extendedRoutes);
 
 app.get('*', (req,res) =>{
     res.sendFile(path.join(__dirname+'/public/index.html'));
