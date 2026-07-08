@@ -1,6 +1,7 @@
 {
     "mongodb": {
-        "connectionString": "mongodb+srv://abhay07j:Abhay@cluster0.hfhrcip.mongodb.net/?appName=Cluster0"
+        "connectionString": "mongodb+srv://abhay07j:Abhay@cluster0.hfhrcip.mongodb.net/Online-Exam-Portal?appName=Cluster0"
+"
     },
     "jwt": {
         "secret" : "Examination Portal Application"
