@@ -59,24 +59,7 @@ services:
     depends_on:
      - backend
 
-  user-frontend:
-    container_name: user-frontend-app
-    image: user-frontend-app:1.0
-    environment:
-      - NODE_ENV=docker
-      - REACT_APP_API_BASE_URL=http://backend:5000
-    build:
-      context: user-portal-frontend
-      dockerfile: Dockerfile
 
-    ports:
-
-      - 3200:3000
-
-
-    depends_on:
-      - backend
-      - frontend
 
 volumes:
   mongo-data:
