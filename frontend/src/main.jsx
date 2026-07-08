@@ -7,7 +7,7 @@ import './index.css'
 import axios from 'axios'
 
 // Set Axios Base URL from Environment Variables
-axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || '';
+axios.defaults.baseURL = 'https://online-exam-itg7.onrender.com';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
